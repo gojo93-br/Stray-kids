@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stray Kids: Hybrid Archive</title>
+    
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- VARIÁVEIS & RESET --- */
+        :root {
+            --bg-color: #050505;
+            --surface-color: #0f0f0f;
+            --primary: #ff0000; /* Vermelho Stray Kids */
+            --primary-glow: rgba(255, 0, 0, 0.4);
+            --text-main: #ffffff;
+            --text-muted: #888888;
+            --glass-bg: rgba(20, 20, 20, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --font-display: 'Orbitron', sans-serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- UTILITÁRIOS --- */
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .text-primary { color: var(--primary); }
+        
+        /* Scroll Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Scrollbar Customizada */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        /* --- NAVBAR --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            height: 70px;
+            background: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 100;
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-content { width: 90%; max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        
+        .logo { font-family: var(--font-display); font-weight: 900; font-size: 1.2rem; color: var(--primary); letter-spacing: 1px; }
+        
+        .nav-btn {
+            background: transparent; border: 1px solid var(--primary); color: var(--primary);
+            padding: 8px 20px; cursor: pointer; font-family: var(--font-display); font-size: 0.8rem;
+            transition: 0.3s; text-transform: uppercase;
+        }
+        .nav-btn:hover { background: var(--primary); color: #fff; box-shadow: 0 0 15px var(--primary-glow); }
+
+        /* --- HERO SECTION --- */
+        #hero {
+            height: 100vh;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            background: radial-gradient(circle at center, rgba(255,0,0,0.08) 0%, var(--bg-color) 80%);
+            padding-top: 70px;
+        }
+
+        /* Glitch Responsivo usando clamp */
+        .glitch {
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 900;
+            position: relative; color: var(--text-main);
+            z-index: 1; line-height: 1.1;
+        }
+        .glitch::before, .glitch::after {
+            content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-color);
+        }
+        .glitch::before {
+            left: 2px; text-shadow: -1px 0 var(--primary); clip: rect(44px, 9999px, 56px, 0);
+            animation: glitch-anim 3s infinite linear alternate-reverse;
+        }
+        .glitch::after {
+            left: -2px; text-shadow: -1px 0 var(--primary); clip: rect(44px, 9999px, 56px, 0);
+            animation: glitch-anim2 3s infinite linear alternate-reverse;
+        }
+        @keyframes glitch-anim { 0% { clip: rect(10px, 9999px, 30px, 0); } 100% { clip: rect(80px, 9999px, 100px, 0); } }
+        @keyframes glitch-anim2 { 0% { clip: rect(60px, 9999px, 10px, 0); } 100% { clip: rect(10px, 9999px, 60px, 0); } }
+
+        .hero-sub { font-size: 1.1rem; color: var(--text-muted); margin-top: 20px; font-weight: 300; }
+
+        /* --- STATS GRID --- */
+        #stats { padding: 50px 0; border-bottom: 1px solid #111; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* Desktop Padrão */
+            gap: 20px;
+        }
+        .stat-box {
+            background: var(--surface-color); border: 1px solid #222; padding: 30px;
+            text-align: center; transition: 0.3s; border-radius: 4px;
+        }
+        .stat-box:hover { border-color: var(--primary); transform: translateY(-5px); }
+        .stat-value { font-family: var(--font-display); font-size: 2rem; color: #fff; font-weight: 700; }
+        .stat-label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; margin-top: 10px; }
+
+        /* --- SECTIONS --- */
+        section { padding: 100px 0; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: clamp(2rem, 5vw, 3rem); position: relative; display: inline-block; }
+        .section-header h2::after { content:''; width: 60px; height: 4px; background: var(--primary); display: block; margin: 10px auto 0; }
+
+        /* --- DISCOGRAPHY GRID --- */
+        .disc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Responsivo automático */
+            gap: 30px;
+        }
+        .album-card {
+            background: #111; border: 1px solid #222; border-radius: 8px; overflow: hidden;
+            transition: 0.4s; cursor: pointer; position: relative; group;
+        }
+        .album-card:hover { transform: translateY(-10px); border-color: var(--primary); box-shadow: 0 10px 40px rgba(255,0,0,0.1); }
+        .album-img { width: 100%; aspect-ratio: 1/1; object-fit: cover; transition: 0.5s; }
+        .album-card:hover .album-img { transform: scale(1.05); }
+        .album-info { padding: 20px; }
+        .album-title { font-weight: 700; font-size: 1.2rem; margin-bottom: 5px; }
+        .album-meta { font-size: 0.85rem; color: #666; }
+
+        /* --- MUSIC LIST --- */
+        .music-list { display: flex; flex-direction: column; gap: 15px; max-width: 800px; margin: 0 auto; }
+        .song-item {
+            display: flex; align-items: center; padding: 20px; background: rgba(255,255,255,0.03);
+            border-left: 3px solid transparent; transition: 0.3s; cursor: default;
+        }
+        .song-item:hover { background: rgba(255,255,255,0.06); border-left-color: var(--primary); padding-left: 30px; }
+        .song-rank { font-family: var(--font-display); font-size: 1.5rem; color: #333; margin-right: 25px; width: 30px; text-align: center; font-weight: 900; }
+        .song-item:hover .song-rank { color: var(--primary); }
+        .song-detail h4 { font-size: 1.2rem; color: #fff; margin-bottom: 4px; }
+        .song-detail p { font-size: 0.9rem; color: #888; }
+
+        /* --- MEMBERS GRID --- */
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* 4 colunas no PC */
+            gap: 20px;
+        }
+        .member-card {
+            position: relative; aspect-ratio: 3/4; overflow: hidden; cursor: pointer;
+            border: 1px solid #222; transition: 0.5s; border-radius: 4px;
+        }
+        .member-card:hover { transform: translateY(-10px); border-color: var(--primary); box-shadow: 0 0 30px rgba(255,0,0,0.15); z-index: 2; }
+        .member-img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); transition: 0.5s; }
+        .member-card:hover .member-img { filter: grayscale(0%); transform: scale(1.1); }
+        .member-overlay {
+            position: absolute; bottom: 0; left: 0; right: 0; padding: 30px 20px 20px;
+            background: linear-gradient(to top, rgba(0,0,0,1) 10%, transparent);
+            transform: translateY(20px); transition: 0.4s; pointer-events: none;
+        }
+        .member-card:hover .member-overlay { transform: translateY(0); }
+        .m-name { font-size: 1.4rem; font-weight: 700; color: #fff; margin-bottom: 5px; }
+        .m-role { font-size: 0.8rem; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- OVERLAY (HYBRID) --- */
+        .overlay {
+            position: fixed; inset: 0; background: rgba(5, 5, 5, 0.95); backdrop-filter: blur(15px);
+            z-index: 1000; display: flex; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none; transition: 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .overlay.active { opacity: 1; pointer-events: all; }
+
+        /* Conteúdo do Overlay: Muda no Mobile */
+        .overlay-box {
+            width: 85%; max-width: 1200px; height: 85vh;
+            background: #0f0f0f; border: 1px solid var(--primary);
+            display: flex; overflow: hidden; position: relative;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+            transform: scale(0.95); transition: 0.5s;
+        }
+        .overlay.active .overlay-box { transform: scale(1); }
+
+        .close-btn {
+            position: absolute; top: 20px; right: 20px; background: #000; border: 1px solid #333;
+            color: #fff; width: 45px; height: 45px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; z-index: 10;
+            display: flex; align-items: center; justify-content: center; transition: 0.3s;
+        }
+        .close-btn:hover { border-color: var(--primary); color: var(--primary); transform: rotate(90deg); }
+
+        /* PC Layout */
+        .ov-sidebar { width: 40%; position: relative; }
+        .ov-img { width: 100%; height: 100%; object-fit: cover; }
+        .ov-sidebar::after { content:''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, #0f0f0f); }
+        .ov-content { width: 60%; padding: 60px; overflow-y: auto; }
+
+        /* --- RESPONSIVIDADE (MEDIA QUERIES) --- */
+        
+        @media (max-width: 1024px) {
+            .members-grid { grid-template-columns: repeat(2, 1fr); } /* Tablet: 2 colunas */
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid { grid-template-columns: 1fr 1fr; } /* Mobile Stats 2x2 */
+            
+            /* Mobile Overlay Layout */
+            .overlay-box { flex-direction: column; width: 100%; height: 100%; border: none; border-radius: 0; }
+            .ov-sidebar { width: 100%; height: 35vh; flex-shrink: 0; }
+            .ov-sidebar::after { background: linear-gradient(to bottom, transparent, #0f0f0f); }
+            .ov-content { width: 100%; padding: 30px 25px; height: 65vh; flex-shrink: 0; border-radius: 20px 20px 0 0; margin-top: -20px; background: #0f0f0f; position: relative; }
+            
+            /* Ajustes de texto mobile */
+            .glitch { line-height: 1.2; }
+            .section-header h2 { font-size: 2rem; }
+            .m-name { font-size: 1.8rem; }
+            .close-btn { top: 15px; right: 15px; }
+        }
+
+        @media (max-width: 480px) {
+            .members-grid { grid-template-columns: 1fr; } /* Mobile Pequeno: 1 coluna */
+            .hero-sub { padding: 0 20px; }
+            .disc-grid { grid-template-columns: 1fr; } /* Lista de álbuns */
+            .album-card { display: flex; align-items: center; }
+            .album-img { width: 80px; height: 80px; }
+        }
+
+        /* Footer */
+        footer { padding: 50px 0; text-align: center; border-top: 1px solid #111; color: #444; font-size: 0.8rem; }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-content">
+            <div class="logo">SKZ <span style="color:#fff">ARCHIVE</span></div>
+            <button class="nav-btn" onclick="document.getElementById('members').scrollIntoView()">Membros</button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="hero">
+        <div class="container">
+            <h1 class="glitch" data-text="STRAY KIDS">STRAY KIDS</h1>
+            <p class="hero-sub">Breaking The Walls. Breaking The Rules.</p>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <div id="stats" class="container reveal">
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-value">STAY</div>
+                <div class="stat-label">Fandom</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">2018</div>
+                <div class="stat-label">Debut</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">8</div>
+                <div class="stat-label">Membros</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">3RACHA</div>
+                <div class="stat-label">Producers</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Discography -->
+    <section id="discography">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Era <span class="text-primary">Discography</span></h2>
+            </div>
+            <div class="disc-grid reveal" id="album-container"></div>
+        </div>
+    </section>
+
+    <!-- Top Music -->
+    <section id="music" style="background: #080808;">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Masterpieces <span class="text-primary">TOP 5</span></h2>
+            </div>
+            <div class="music-list reveal" id="song-container"></div>
+        </div>
+    </section>
+
+    <!-- Members - AGORA COM TAGS IMG FIXAS -->
+    <section id="members">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Otim <span class="text-primary">Eigth</span></h2>
+            </div>
+            
+            <div class="members-grid reveal">
+                
+                <!-- 1. BANG CHAN -->
+                <div class="member-card" onclick="openOverlay('bc', this)">
+                    <!-- COLOQUE O NOME DO ARQUIVO AQUI ↓ -->
+                    <img src="bang.jpg" class="member-img">
+                    <div class="member-overlay">
+                        <div class="m-name">Bang Chan</div>
+                        <div class="m-role">Líder</div>
+                    </div>
+                </div>
+
+                <!-- 2. LEE KNOW -->
+                <div class="member-card" onclick="openOverlay('lk', this)">
+                    <!-- COLOQUE O NOME DO ARQUIVO AQUI ↓ -->
+                    <img src="lee.webp" class="member-img">
+                    <div class="member-overlay">
+                        <div class="m-name">Lee Know</div>
+                        <div class="m-role">Dança Principal</div>
+                    </div>
+                </div>
+
+                <!-- 3. CHANGBIN -->
+                <div class="member-card" onclick="openOverlay('cb', this)">
+                    <!-- COLOQUE O NOME DO ARQUIVO AQUI ↓ -->
+                    <img src="chang.jpg" class="member-img">
+                    <div class="member-overlay">
+                        <div class="m-name">Changbin</div>
+                        <div class="m-role">Rapper Principal</div>
+                    </div>
+                </div>
+
+                <!-- 4. HYUNJIN -->
+                <div class="member-card" onclick="openOverlay('hj', this)">
+                    <!-- COLOQUE O NOME DO ARQUIVO AQUI ↓ -->
+                    <img src="hyunjin.jpg" class="member-img">
+                    <div class="member-overlay">
+                        <div class="m-name">Hyunjin</div>
+                        <div class="m-role">Visual / Dança</div>
+                    </div>
+                </div>
+
+                <!-- 5. HAN -->
+                <div class="member-card" onclick="openOverlay('han', this)">
+                    <!-- COLOQUE O NOME DO ARQUIVO AQUI ↓ -->
+                    <img src="HAN_Profile_Picture_-_South_Korea.webp" class="member-img">
+                    <div class="member-overlay">
+                        <div class="m-name">Han</div>
+                        <div class="m-role">Rapper / Vocal</div>
+                    </div>
+                </div>
+
+                <!-- 6. FELIX -->
+                <div class="member-card" onclick="openOverlay('fx', this)">
+                    <!-- COLOQUE O NOME DO ARQUIVO AQUI ↓ -->
+                    <img src="felix-e1746804967197-720x540.jpg" class="member-img">
+                    <div class="member-overlay">
+                        <div class="m-name">Felix</div>
+                        <div class="m-role">Rapper / Dança</div>
+                    </div>
+                </div>
+
+                <!-- 7. SEUNGMIN -->
+                <div class="member-card" onclick="openOverlay('sm', this)">
+                    <!-- COLOQUE O NOME DO ARQUIVO AQUI ↓ -->
+                    <img src="eungmin-e1740744167532-555x540.jpg" class="member-img">
+                    <div class="member-overlay">
+                        <div class="m-name">Seungmin</div>
+                        <div class="m-role">Vocal Principal</div>
+                    </div>
+                </div>
+
+                <!-- 8. I.N -->
+                <div class="member-card" onclick="openOverlay('in', this)">
+                    <!-- COLOQUE O NOME DO ARQUIVO AQUI ↓ -->
+                    <img src="I.N.webp" class="member-img">
+                    <div class="member-overlay">
+                        <div class="m-name">I.N</div>
+                        <div class="m-role">Vocal / Maknae</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Full Overlay -->
+    <div id="overlay" class="overlay">
+        <div class="overlay-box">
+            <button class="close-btn" onclick="closeOverlay()">&times;</button>
+            <div class="ov-sidebar">
+                <img src="" id="ov-img" class="ov-img">
+            </div>
+            <div class="ov-content">
+                <h2 id="ov-name" style="font-size: 2.5rem; line-height: 1.1; margin-bottom: 10px;">Name</h2>
+                <p id="ov-real" style="color: #777; margin-bottom: 20px; font-size: 1.1rem;">Real Name</p>
+                <div id="ov-tags" style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 30px;"></div>
+
+                <h3 style="color: var(--primary); margin-bottom: 10px; font-size: 1rem; border-bottom: 1px solid #333; padding-bottom: 5px;">BIOGRAFIA</h3>
+                <p id="ov-bio" style="color: #ccc; margin-bottom: 30px; line-height: 1.8; font-size: 1rem;"></p>
+
+                <h3 style="color: var(--primary); margin-bottom: 10px; font-size: 1rem; border-bottom: 1px solid #333; padding-bottom: 5px;">TMI & CURIOSIDADES</h3>
+                <ul id="ov-tmi" style="list-style: none;"></ul>
+                <div style="height: 50px;"></div> <!-- Spacer -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2024 STRAY KIDS HYBRID ARCHIVE // K-POP INDUSTRIAL LUXURY</p>
+    </footer>
+
+    <script>
+        // --- DATA (Álbuns, Músicas e Textos dos Membros) ---
+        
+        // Álbuns e Músicas continuam em lista para facilitar
+        const albums = [
+            { t: "5-STAR", y: "2023", d: "Álbum de vendas recorde", i: "5-star.jpg" },
+            { t: "ODDINARY", y: "2022", d: "Série ODD - O estranho", i: "oddinary.jpg" },
+            { t: "NOEASY", y: "2021", d: "Primeiro álbum completo", i: "noeasy.jpg" },
+            { t: "GO生", y: "2020", d: "O início da fama global", i: "go.jpg" }
+        ];
+
+        const songs = [
+            { t: "God's Menu", a: "GO生", d: "A música que definiu o conceito culinário agressivo." },
+            { t: "MANIAC", a: "ODDINARY", d: "Temas de dualidade e horror psicológico." },
+            { t: "S-Class", a: "5-STAR", d: "Uma celebração da excelência e singularidade." },
+            { t: "Thunderous", a: "NOEASY", d: "Fusão de trap e sons instrumentais coreanos." },
+            { t: "Back Door", a: "IN生", d: "Convida o público a entrar no mundo do SKZ." }
+        ];
+
+        // Textos dos membros (para o Overlay). 
+        // Note: A imagem não é mais usada daqui, vem do HTML clicado.
+        const members = [
+            { id: 'bc', n: 'Bang Chan', rn: 'Christopher Bang', tags: ['Líder', 'Produtor', 'Vocal', 'Rap'], bio: 'A alma do Stray Kids. Líder desde o treinamento e membro do 3RACHA. Escreve letras profundas sobre juventude e resiliência. Carinho paternal com os membros.', tmi: ['Fala 4 idiomas.', '3 animais: Berry, Chbom, Nureul.', 'Cor favorita: Vermelho.', 'Adora cozinhar.'] },
+            { id: 'lk', n: 'Lee Know', rn: 'Lee Min-ho', tags: ['Dança Principal', 'Vocal', 'Rap'], bio: 'Dançarino técnico e preciso. Personalidade tsundere (grosso por fora, doce por dentro). Pai dedicado de seus três gatos.', tmi: ['Gatos: Sooni, Doongie, Dori.', 'Medo de fantasmas.', 'Membro mais forte fisicamente.', 'Dorme 4 horas.'] },
+            { id: 'cb', n: 'Changbin', rn: 'Seo Chang-bin', tags: ['Rapper Principal', 'Produtor', '3RACHA'], bio: 'SpearB é a energia explosiva. Seu rap é rápido e agressivo. Obcecado por musculação, mas com um coração fofo.', tmi: ['Medo de alturas.', 'Obcecado por proteína.', 'Risada inconfundível.', 'Considera Hyunjin seu filho.'] },
+            { id: 'hj', n: 'Hyunjin', rn: 'Hwang Hyun-jin', tags: ['Visual', 'Dança', 'Rap'], bio: 'Visual oficial com dança dramática (ballet). Domina o palco com carisma. MC e artista visual talentoso.', tmi: ['Favorito Disney: Woody.', 'Gosta de desenhar.', 'Competitivo em jogos.', 'Gatos: Pocha, Dori, Jiniret.'] },
+            { id: 'han', n: 'Han', rn: 'Han Ji-sung', tags: ['Rapper Principal', 'Vocal', 'Produtor'], bio: 'J-One, o all-rounder. Músicas viciantes e letras emotivas. Fluente em inglês. Química lendária com Seungmin e Felix.', tmi: ['Morou na Malásia.', 'Campeão em Valorant.', 'Medo de fogos de artifício.', 'Adora picles.'] },
+            { id: 'fx', n: 'Felix', rn: 'Lee Felix', tags: ['Dança', 'Rap', 'Deep Voice'], bio: 'Deep Voice inesperada e fofura. Sunshine do grupo. Estilo visual impecável e dança potente. Eliminado e retornou no survival.', tmi: ['Gêmeo: Peter.', 'Abaixou o tom propositalmente.', 'Religioso.', 'Fashionista natural.'] },
+            { id: 'sm', n: 'Seungmin', rn: 'Kim Seung-min', tags: ['Vocal Principal', 'MC'], bio: 'Voz doce e estável. O "clown" do grupo com suas anedotas. MC experiente. Direto e sincero.', tmi: ['Modelo infantil.', 'Rilakkuma lover.', 'Fase lã de ovelha.', 'Bom em jogos de azar.'] },
+            { id: 'in', n: 'I.N', rn: 'Yang Jeong-in', tags: ['Vocalista', 'Maknae'], bio: 'Nuestro I.N, o mais jovem. Cresceu de tímido para carismático. Voz brilhante e juvenil.', tmi: ['Nascido no Ano Novo Lunar.', 'Ama carne de porco.', 'Gosta de cenouras.', 'Best friend: Hyunjin.'] }
+        ];
+
+        // --- RENDER JS (Apenas Álbuns e Músicas) ---
+        document.getElementById('album-container').innerHTML = albums.map(a => `
+            <div class="album-card">
+                <img src="${a.i}" class="album-img">
+                <div class="album-info">
+                    <div class="album-title">${a.t}</div>
+                    <div class="album-meta">${a.y} • ${a.d}</div>
+                </div>
+            </div>
+        `).join('');
+
+        document.getElementById('song-container').innerHTML = songs.map((s,i) => `
+            <div class="song-item">
+                <div class="song-rank">#${i+1}</div>
+                <div class="song-detail">
+                    <h4>${s.t}</h4>
+                    <p>${s.a} - ${s.d}</p>
+                </div>
+            </div>
+        `).join('');
+
+        // --- OVERLAY LOGIC (Mudou para pegar imagem do HTML) ---
+        const ov = document.getElementById('overlay');
+        
+        function openOverlay(id, element) {
+            const m = members.find(x => x.id === id);
+            if(!m) return;
+            
+            // Pega a imagem direto da tag <img> dentro do card que você clicou
+            const imgElement = element.querySelector('img');
+            document.getElementById('ov-img').src = imgElement.src;
+            
+            document.getElementById('ov-name').innerText = m.n;
+            document.getElementById('ov-real').innerText = m.rn;
+            document.getElementById('ov-bio').innerText = m.bio;
+            document.getElementById('ov-tags').innerHTML = m.tags.map(t => `<span style="border:1px solid var(--primary); color:var(--primary); padding:4px 10px; font-size:0.7rem; border-radius:20px; text-transform:uppercase;">${t}</span>`).join('');
+            document.getElementById('ov-tmi').innerHTML = m.tmi.map(t => `<li style="margin-bottom:10px; padding-left:20px; position:relative; color:#aaa;"><span style="position:absolute; left:0; color:var(--primary);">▪</span> ${t}</li>`).join('');
+            
+            ov.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeOverlay() {
+            ov.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        ov.addEventListener('click', e => { if(e.target === ov) closeOverlay(); });
+
+        // --- SCROLL REVEAL ---
+        window.addEventListener('scroll', () => {
+            document.querySelectorAll('.reveal').forEach(el => {
+                if(el.getBoundingClientRect().top < window.innerHeight - 100) el.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
